@@ -19,10 +19,8 @@ if (header) {
 
         <div class="nav-actions">
           <a class="btn btn-dark"
-             href="https://tripdoz.expo.app"
-             target="_blank"
-             rel="noopener">
-            Explore the App
+             href="index.html#download">
+            Download the App
           </a>
           <button class="menu-toggle"
                   aria-label="Toggle navigation"
