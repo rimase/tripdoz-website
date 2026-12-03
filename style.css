@@ -37,3 +37,6 @@
 .category{cursor:default}
 .category:hover{transform:none}
 @media(max-width:560px){.hero{min-height:580px;padding:85px 0;background-position:center}.hero h1{letter-spacing:-1.3px}.hero p{line-height:1.65}}
+
+/* App store download links */
+.store-links{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;margin:26px auto 0}.store-links a{display:inline-flex;align-items:center;justify-content:center;height:48px}.store-links img{display:block;width:auto;height:48px}.store-links a:nth-child(2) img{height:72px;max-width:none}.store-links a:focus-visible{outline:2px solid var(--sand);outline-offset:5px;border-radius:6px}#download{scroll-margin-top:76px}@media(max-width:560px){.nav-actions>.btn{display:inline-flex;padding:9px 12px;font-size:11px;white-space:nowrap}.nav{gap:8px}.nav-actions{gap:6px}.store-links{gap:8px}}
