@@ -61,6 +61,8 @@ if (footer) {
             <a href="index.html#explore">Explore Egypt</a>
             <a href="index.html#features">Features</a>
             <a href="index.html#about">About</a>
+            <a href="egypt-entrance-fees.html">Egypt entrance fees</a>
+            <a href="siwa-oasis-guide.html">Siwa Oasis guide</a>
           </div>
 
           <div>
