@@ -15,7 +15,7 @@ button{cursor:pointer}
 @font-face{font-family:"Plus Jakarta Sans";font-weight:600;font-display:swap;src:url(showcase/fonts/pjs-600.woff2) format("woff2")}
 @font-face{font-family:"Plus Jakarta Sans";font-weight:700;font-display:swap;src:url(showcase/fonts/pjs-700.woff2) format("woff2")}
 
-/* The bar lies over the scene, and gets a background once the page has scrolled past it. */
+/* The bar lies over the scene, and gets a background as soon as the page moves. */
 .topbar{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:12px;padding:14px max(20px,3.4vw) 14px max(10px,calc(3.4vw - 12px));color:#fff;transition:color .3s,background .3s}
 .day .topbar,.past .topbar{color:var(--navy)}
 .past .topbar{background:#fdf6eef2;box-shadow:0 1px 0 var(--line)}

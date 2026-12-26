@@ -68,13 +68,14 @@ if (header) {
   menu.addEventListener('close', () => root.classList.remove('menu-open'));
 }
 
-// Inner pages: the bar gets a background after the scene, and the contents list shows where you are.
-const hero = document.querySelector('.page-hero');
-
-if (hero) {
-  new IntersectionObserver(([e]) => document.documentElement.classList.toggle('past', !e.isIntersecting), {rootMargin: '-90px 0px 0px'}).observe(hero);
+// Inner pages: the bar gets a background as soon as the page moves under it.
+if (document.querySelector('.page-hero')) {
+  const bar = () => document.documentElement.classList.toggle('past', scrollY > 24);
+  addEventListener('scroll', bar, {passive: true});
+  bar();
 }
 
+// The contents list shows where you are.
 const contents = [...document.querySelectorAll('.toc a')];
 
 if (contents.length) {
