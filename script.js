@@ -22,14 +22,17 @@ const LINKS = [
   ]],
 ];
 
+// Pages in a folder load ../script.js, so their links need the same ../ in front.
+const ROOT = document.currentScript.getAttribute('src').replace(/script\.js.*$/, '');
+
 const page = location.pathname.replace(/^.*\/(?=delete-account\/)|^.*\//, '') || 'index.html';
 const linkList = (links) => links
-  .map(([name, url]) => `<a href="${url}"${url.startsWith(page) ? ' aria-current="page"' : ''}>${name.replace('&', '&amp;')}</a>`)
+  .map(([name, url]) => `<a href="${ROOT}${url}"${url.startsWith(page) ? ' aria-current="page"' : ''}>${name.replace('&', '&amp;')}</a>`)
   .join('');
 const badges = `
   <div class="badges">
-    <a href="${STORES.apple}"><img src="showcase/ui/badge-apple.svg" alt="Download on the App Store" width="150" height="50"></a>
-    <a href="${STORES.google}"><img src="showcase/ui/badge-google.svg" alt="Get it on Google Play" width="169" height="50"></a>
+    <a href="${STORES.apple}"><img src="${ROOT}showcase/ui/badge-apple.svg" alt="Download on the App Store" width="150" height="50"></a>
+    <a href="${STORES.google}"><img src="${ROOT}showcase/ui/badge-google.svg" alt="Get it on Google Play" width="169" height="50"></a>
   </div>`;
 
 const header = document.querySelector('[data-header]');
@@ -37,8 +40,8 @@ const header = document.querySelector('[data-header]');
 if (header) {
   header.innerHTML = `
     <header class="topbar">
-      <a class="brand" href="index.html" aria-label="Tripdoz home"><i></i>TRIPDOZ</a>
-      <a class="get-app" href="index.html#download">Get the app</a>
+      <a class="brand" href="${ROOT}index.html" aria-label="Tripdoz home"><i></i>TRIPDOZ</a>
+      <a class="get-app" href="${ROOT}index.html#download">Get the app</a>
       <button class="menu-button" aria-label="Open menu" aria-haspopup="dialog"><i></i><i></i></button>
     </header>
     <dialog class="menu" aria-label="Menu">
@@ -72,7 +75,7 @@ if (footer) {
     <footer class="site-footer">
       <div class="footer-inner">
         <div class="footer-about">
-          <a class="brand" href="index.html" aria-label="Tripdoz home"><i></i>TRIPDOZ</a>
+          <a class="brand" href="${ROOT}index.html" aria-label="Tripdoz home"><i></i>TRIPDOZ</a>
           <p>Your companion for discovering Egypt, from famous landmarks to places few people know.</p>
         </div>
         ${LINKS.map(([title, links]) => `<nav aria-label="${title}"><h2>${title}</h2>${linkList(links)}</nav>`).join('')}
