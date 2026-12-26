@@ -1,83 +1,83 @@
+const STORES = {
+  apple: 'https://apps.apple.com/app/id6831702367',
+  google: 'https://play.google.com/store/apps/details?id=com.tripdoz.app',
+};
+
+// Every link of the website. The menu and the footer are both made from this list.
+const LINKS = [
+  ['Tripdoz', [
+    ['Home', 'index.html'],
+    ['About', 'about.html'],
+    ['FAQs', 'faq.html'],
+    ['Contact', 'contact.html'],
+  ]],
+  ['Travel guides', [
+    ['Egypt entrance fees', 'egypt-entrance-fees.html'],
+    ['Siwa Oasis guide', 'siwa-oasis-guide.html'],
+  ]],
+  ['Legal', [
+    ['Privacy Policy', 'privacy.html'],
+    ['Terms & Conditions', 'terms.html'],
+    ['Delete your account', 'delete-account/index.html'],
+  ]],
+];
+
+const page = location.pathname.replace(/^.*\/(?=delete-account\/)|^.*\//, '') || 'index.html';
+const linkList = (links) => links
+  .map(([name, url]) => `<a href="${url}"${url.startsWith(page) ? ' aria-current="page"' : ''}>${name.replace('&', '&amp;')}</a>`)
+  .join('');
+const badges = `
+  <div class="badges">
+    <a href="${STORES.apple}"><img src="showcase/ui/badge-apple.svg" alt="Download on the App Store" width="150" height="50"></a>
+    <a href="${STORES.google}"><img src="showcase/ui/badge-google.svg" alt="Get it on Google Play" width="169" height="50"></a>
+  </div>`;
 
 const header = document.querySelector('[data-header]');
 
 if (header) {
   header.innerHTML = `
-    <div class="site-header">
-      <div class="wrap nav">
-        <a class="logo" href="index.html" aria-label="TRIPDOZ Home">
-          <img class="brand-logo" src="assets/logo.png" alt="TRIPDOZ">
-        </a>
-
-        <nav class="nav-links" id="main-nav">
-          <a href="index.html">Home</a>
-          <a href="index.html#explore">Explore Egypt</a>
-          <a href="index.html#features">Features</a>
-          <a href="index.html#about">About</a>
-          <a href="contact.html">Contact</a>
-        </nav>
-
-        <div class="nav-actions">
-          <a class="btn btn-dark"
-             href="index.html#download">
-            Download the App
-          </a>
-          <button class="menu-toggle"
-                  aria-label="Toggle navigation"
-                  aria-expanded="false">☰</button>
-        </div>
-      </div>
-    </div>
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Tripdoz home"><i></i>TRIPDOZ</a>
+      <a class="get-app" href="index.html#download">Get the app</a>
+      <button class="menu-button" aria-label="Open menu" aria-haspopup="dialog"><i></i><i></i></button>
+    </header>
+    <dialog class="menu" aria-label="Menu">
+      <button class="menu-close" aria-label="Close menu"><i></i><i></i></button>
+      <nav>
+        ${LINKS.map(([title, links]) => `<section><h2>${title}</h2>${linkList(links)}</section>`).join('')}
+      </nav>
+      ${badges}
+    </dialog>
   `;
 
-  const menuButton = header.querySelector('.menu-toggle');
+  const menu = header.querySelector('.menu');
+  const root = document.documentElement;
 
-  menuButton.addEventListener('click', () => {
-    const isOpen = header.querySelector('.nav-links')
-      .classList.toggle('open');
-
-    menuButton.setAttribute('aria-expanded', isOpen);
+  header.querySelector('.menu-button').addEventListener('click', () => {
+    menu.showModal();
+    root.classList.add('menu-open');
   });
+  header.querySelector('.menu-close').addEventListener('click', () => menu.close());
+  menu.addEventListener('click', (e) => {
+    // A click outside the panel, or on a link of this page, closes the menu.
+    if (e.target === menu || e.target.closest('a')) menu.close();
+  });
+  menu.addEventListener('close', () => root.classList.remove('menu-open'));
 }
 
 const footer = document.querySelector('[data-footer]');
 
 if (footer) {
   footer.innerHTML = `
-    <footer class="footer">
-      <div class="wrap">
-        <div class="footer-grid">
-          <div>
-            <a href="index.html" class="logo" aria-label="TRIPDOZ Home">
-              <img class="brand-logo" src="assets/logo.png" alt="TRIPDOZ">
-            </a>
-            <p class="tagline">Discover Egypt. Your Way.</p>
-            <p>Your companion for discovering Egypt — from iconic landmarks to secret sanctuaries.</p>
-          </div>
-
-          <div>
-            <h4>NAVIGATION</h4>
-            <a href="index.html">Home</a>
-            <a href="index.html#explore">Explore Egypt</a>
-            <a href="index.html#features">Features</a>
-            <a href="index.html#about">About</a>
-            <a href="egypt-entrance-fees.html">Egypt entrance fees</a>
-            <a href="siwa-oasis-guide.html">Siwa Oasis guide</a>
-          </div>
-
-          <div>
-            <h4>LEGAL & SUPPORT</h4>
-            <a href="privacy.html">Privacy Policy</a>
-            <a href="terms.html">Terms & Conditions</a>
-            <a href="contact.html">Contact / Support</a>
-          </div>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-about">
+          <a class="brand" href="index.html" aria-label="Tripdoz home"><i></i>TRIPDOZ</a>
+          <p>Your companion for discovering Egypt, from famous landmarks to places few people know.</p>
         </div>
-
-        <div class="footer-bottom">
-          <span>Copyright © 2026 TRIPDOZ. All rights reserved.</span>
-          <span>Crafted with cultural reverence • Made by RIO</span>
-        </div>
+        ${LINKS.map(([title, links]) => `<nav aria-label="${title}"><h2>${title}</h2>${linkList(links)}</nav>`).join('')}
       </div>
+      <p class="footer-end">© 2026 TRIPDOZ. Made by RIO.</p>
     </footer>
   `;
 }

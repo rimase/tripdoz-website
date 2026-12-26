@@ -15,3 +15,15 @@ When ready, enter `tripdoz.com` under Settings → Pages → Custom domain and f
 - Review the Privacy Policy and Terms & Conditions against actual app behavior and applicable law.
 - Test the contact form: it uses the visitor's email app, not a server-backed submission service.
 - Confirm all navigation and app links.
+
+## The home page showcase
+The home page is a story that plays while the visitor scrolls. There is no build step: edit a file and publish.
+
+- `index.html`: the words of every scene. `home.css`: how they look.
+- `showcase/story.js`: which app screen shows when, how the phone moves and what lifts off it.
+- `showcase/world.js`: the landscape and its colours through the day.
+- `showcase/ui/`: the app screens (real captures of Tripdoz 1.1.0). To update one, replace the file with the same size.
+- `script.js`: the menu and footer links for all pages (the `LINKS` list).
+- Visitors who turned off motion on their device get a normal page with the same text and screens.
+
+The 3D library is [three.js](https://threejs.org) 0.180 (MIT, in `showcase/vendor/`). The font is Plus Jakarta Sans (Open Font License). Photos in the Moments scene are from Pexels.
