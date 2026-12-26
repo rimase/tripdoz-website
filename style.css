@@ -83,7 +83,7 @@ body{font-family:"Plus Jakarta Sans",Arial,sans-serif}
 .badges img{display:block;width:auto;height:50px}
 .topbar a:focus-visible,.menu :focus-visible,.site-footer a:focus-visible,.badges a:focus-visible,.menu-button:focus-visible{outline:2px solid var(--sand);outline-offset:3px}
 
-.menu{position:fixed;inset:12px 12px 12px auto;width:min(420px,calc(100vw - 24px));height:auto;max-height:none;margin:0;padding:34px 36px 32px;border:0;border-radius:28px;background:var(--navy);color:#fff;overflow:auto;overscroll-behavior:contain}
+.menu{position:fixed;inset:12px 12px 12px auto;width:min(420px,calc(100vw - 24px));height:auto;max-height:none;margin:0;padding:34px 36px 32px;border:0;border-radius:28px;background:var(--navy);color:#fff;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ffffff40 transparent}
 .menu[open]{display:flex;flex-direction:column;gap:34px;animation:menu-in .45s cubic-bezier(.2,.8,.2,1)}
 .menu::backdrop{background:#0a122266;animation:menu-shade .3s}
 @keyframes menu-in{from{transform:translateX(105%)}}
