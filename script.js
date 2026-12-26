@@ -40,9 +40,9 @@ const header = document.querySelector('[data-header]');
 if (header) {
   header.innerHTML = `
     <header class="topbar">
+      <button class="menu-button" aria-label="Open menu" aria-haspopup="dialog"><i></i><i></i></button>
       <a class="brand" href="${ROOT}index.html" aria-label="Tripdoz home"><i></i>TRIPDOZ</a>
       <a class="get-app" href="${ROOT}index.html#download">Get the app</a>
-      <button class="menu-button" aria-label="Open menu" aria-haspopup="dialog"><i></i><i></i></button>
     </header>
     <dialog class="menu" aria-label="Menu">
       <button class="menu-close" aria-label="Close menu"><i></i><i></i></button>
@@ -68,10 +68,37 @@ if (header) {
   menu.addEventListener('close', () => root.classList.remove('menu-open'));
 }
 
+// Inner pages: the bar gets a background after the scene, and the contents list shows where you are.
+const hero = document.querySelector('.page-hero');
+
+if (hero) {
+  new IntersectionObserver(([e]) => document.documentElement.classList.toggle('past', !e.isIntersecting), {rootMargin: '-90px 0px 0px'}).observe(hero);
+}
+
+const contents = [...document.querySelectorAll('.toc a')];
+
+if (contents.length) {
+  const parts = contents.map((a) => document.querySelector(a.getAttribute('href')));
+  const mark = () => {
+    const atEnd = scrollY > 0 && scrollY + innerHeight > document.querySelector('.legal-layout').getBoundingClientRect().bottom + scrollY - 40;
+    const now = atEnd ? parts.length - 1 : parts.findLastIndex((p) => p.getBoundingClientRect().top < 180);
+    contents.forEach((a, i) => (i === Math.max(0, now) ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+  };
+  addEventListener('scroll', mark, {passive: true});
+  mark();
+}
+
 const footer = document.querySelector('[data-footer]');
 
 if (footer) {
-  footer.innerHTML = `
+  const closing = footer.dataset.footer === 'closing' ? `
+    <section class="closing">
+      <h2>Where will you go first?</h2>
+      <p>Tripdoz is free on iPhone and Android.</p>
+      ${badges}
+    </section>` : '';
+
+  footer.innerHTML = `${closing}
     <footer class="site-footer">
       <div class="footer-inner">
         <div class="footer-about">

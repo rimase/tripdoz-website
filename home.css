@@ -3,7 +3,6 @@
 .home h1,.home h2,.home .copy p{text-wrap:balance}
 .home .copy h1,.home .copy h2{margin:0;font-weight:700;font-size:clamp(38px,4.5vw,76px);line-height:1.08;letter-spacing:-.035em}
 .home .copy p{margin:22px 0 0;max-width:31em;font-size:clamp(17px,1.35vw,20px);line-height:1.6}
-.second{display:block;color:var(--sand)}
 .home main .badges{margin-top:32px}
 .hint{display:inline-flex;align-items:center;gap:10px;margin-top:34px;padding:8px 0;font-weight:600;font-size:16px}
 .hint svg{width:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -31,18 +30,14 @@
 .live.day .copy::before{background:radial-gradient(closest-side,#fbe9d6b8,#fbe9d600)}
 .live .on .copy::before{opacity:1}
 .word{display:inline-block;opacity:0;transform:translateY(-.25em);filter:blur(6px);transition:opacity .28s,transform .28s,filter .28s}
-.on .live .copy::before{content:"";position:absolute;z-index:-1;inset:-90px -70px;background:radial-gradient(closest-side,#1a2640a8,#1a264000);opacity:0;transition:opacity .5s}
-.live.day .copy::before{background:radial-gradient(closest-side,#fbe9d6b8,#fbe9d600)}
-.live .on .copy::before{opacity:1}
-.word{opacity:1;transform:none;filter:none;transition:opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1),filter .7s;transition-delay:calc(var(--n)*70ms + 60ms)}
+.live .on .word{opacity:1;transform:none;filter:none;transition:opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1),filter .7s;transition-delay:calc(var(--n)*70ms + 60ms)}
 .live .copy p,.live .copy .badges,.live .hint{opacity:0;transition:opacity .28s}
 .live .on .copy p,.live .on .copy .badges,.live .on .hint{opacity:1;transition:opacity .8s .5s}
 .live .hint svg{animation:nudge 1.8s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateY(5px)}}
 
-.live .home .topbar{transform:translateY(var(--over,0px));position:fixed;inset:0 0 auto;background:none;box-shadow:none;color:#fff;transition:color .5s}
+.live .home .topbar{transform:translateY(var(--over,0px));transition:color .5s}
 .live.day .home .topbar{color:var(--navy)}
-.live .home .get-app{background:var(--sand);color:var(--navy)}
 .live.finale .home .get-app{visibility:hidden}
 
 .live .dots{position:fixed;z-index:3;right:2.6vw;top:50%;display:grid;transform:translateY(calc(-50% + var(--over,0px)));color:#fff;transition:color .5s}
