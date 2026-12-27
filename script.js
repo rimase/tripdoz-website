@@ -131,7 +131,7 @@ Inquiry: ${d.get('inquiry')}
 ${d.get('message')}`;
 
     window.location.href =
-      'mailto:tripdozapp@gmail.com?subject=' +
+      'mailto:hello@tripdoz.com?subject=' +
       encodeURIComponent(subject) +
       '&body=' +
       encodeURIComponent(body);
