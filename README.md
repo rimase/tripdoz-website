@@ -16,6 +16,9 @@ When ready, enter `tripdoz.com` under Settings → Pages → Custom domain and f
 - Test the contact form: it uses the visitor's email app, not a server-backed submission service.
 - Confirm all navigation and app links.
 
+## The download link for ads and posts
+`https://tripdoz.com/get/` (`get/index.html`) opens the App Store on an iPhone or iPad and Google Play on an Android phone. On a computer it shows both store buttons. Tags such as `?utm_source=facebook&utm_campaign=name` are passed on to Google Play, so Play Console can show which ad an install came from.
+
 ## The home page showcase
 The home page is a story that plays while the visitor scrolls. There is no build step: edit a file and publish.
 
