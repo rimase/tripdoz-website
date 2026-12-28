@@ -12,7 +12,14 @@ const LINKS = [
     ['Contact', 'contact.html'],
   ]],
   ['Travel guides', [
+    ['First time in Egypt', 'first-time-in-egypt.html'],
     ['Egypt entrance fees', 'egypt-entrance-fees.html'],
+    ['Things to do in Cairo', 'things-to-do-in-cairo.html'],
+    ['Weekend trips from Cairo', 'weekend-trips-from-cairo.html'],
+    ['Luxor guide', 'luxor-travel-guide.html'],
+    ['Alexandria guide', 'alexandria-travel-guide.html'],
+    ['Dahab guide', 'dahab-travel-guide.html'],
+    ['Fayoum guide', 'fayoum-travel-guide.html'],
     ['Siwa Oasis guide', 'siwa-oasis-guide.html'],
   ]],
   ['Legal', [
