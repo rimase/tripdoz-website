@@ -6,7 +6,7 @@ const STORES = {
 // Every link of the website. The menu and the footer are both made from this list.
 const LINKS = [
   ['Tripdoz', [
-    ['Home', 'index.html'],
+    ['Home', './'],
     ['About', 'about.html'],
     ['FAQs', 'faq.html'],
     ['Contact', 'contact.html'],
@@ -18,16 +18,23 @@ const LINKS = [
   ['Legal', [
     ['Privacy Policy', 'privacy.html'],
     ['Terms & Conditions', 'terms.html'],
-    ['Delete your account', 'delete-account/index.html'],
+    ['Delete your account', 'delete-account/'],
   ]],
 ];
 
 // Pages in a folder load ../script.js, so their links need the same ../ in front.
 const ROOT = document.currentScript.getAttribute('src').replace(/script\.js.*$/, '');
 
-const page = location.pathname.replace(/^.*\/(?=delete-account\/)|^.*\//, '') || 'index.html';
+// Prefer the canonical homepage and directory URL, including from nested pages.
+const hrefFor = (url) => url === './' ? (ROOT || './') : ROOT + url;
+const normalizePath = (path) => path.replace(/\/index\.html$/, '/').replace(/\/$/, '') || '/';
+const page = normalizePath(location.pathname);
 const linkList = (links) => links
-  .map(([name, url]) => `<a href="${ROOT}${url}"${url.startsWith(page) ? ' aria-current="page"' : ''}>${name.replace('&', '&amp;')}</a>`)
+  .map(([name, url]) => {
+    const href = hrefFor(url);
+    const current = normalizePath(new URL(href, location.href).pathname) === page;
+    return `<a href="${href}"${current ? ' aria-current="page"' : ''}>${name.replace('&', '&amp;')}</a>`;
+  })
   .join('');
 const badges = `
   <div class="badges">
@@ -41,8 +48,8 @@ if (header) {
   header.innerHTML = `
     <header class="topbar">
       <button class="menu-button" aria-label="Open menu" aria-haspopup="dialog"><i></i><i></i></button>
-      <a class="brand" href="${ROOT}index.html" aria-label="Tripdoz home"><i></i>TRIPDOZ</a>
-      <a class="get-app" href="${ROOT}index.html#download">Get the app</a>
+      <a class="brand" href="${hrefFor('./')}" aria-label="Tripdoz home"><i></i>TRIPDOZ</a>
+      <a class="get-app" href="${hrefFor('./')}#download">Get the app</a>
     </header>
     <dialog class="menu" aria-label="Menu">
       <button class="menu-close" aria-label="Close menu"><i></i><i></i></button>
@@ -103,7 +110,7 @@ if (footer) {
     <footer class="site-footer">
       <div class="footer-inner">
         <div class="footer-about">
-          <a class="brand" href="${ROOT}index.html" aria-label="Tripdoz home"><i></i>TRIPDOZ</a>
+          <a class="brand" href="${hrefFor('./')}" aria-label="Tripdoz home"><i></i>TRIPDOZ</a>
           <p>Your companion for discovering Egypt, from famous landmarks to places few people know.</p>
         </div>
         ${LINKS.map(([title, links]) => `<nav aria-label="${title}"><h2>${title}</h2>${linkList(links)}</nav>`).join('')}
