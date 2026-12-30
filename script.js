@@ -130,27 +130,79 @@ if (footer) {
 const form = document.querySelector('#contact-form');
 
 if (form) {
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
+  const button = form.querySelector('button[type="submit"]');
+  const status = document.querySelector('#form-status');
+  const endpoint = 'https://zriqcdzjlsqmnwsjhiig.supabase.co/functions/v1/website-contact';
+  let sending = false;
+  let lastPayload = '';
+  let requestId = '';
+  button.disabled = false;
 
-    if (!form.reportValidity()) return;
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (sending || !form.reportValidity()) return;
 
-    const d = new FormData(form);
-    const subject = 'TRIPDOZ: ' + d.get('inquiry');
+    const data = new FormData(form);
+    const token = data.get('cf-turnstile-response');
+    if (!token) {
+      status.textContent = 'Please wait for the security check to finish, then try again. If it does not load, you can email hello@tripdoz.com directly.';
+      return;
+    }
 
-    const body = `Name: ${d.get('name')}
-Email: ${d.get('email')}
-Inquiry: ${d.get('inquiry')}
+    const fields = {
+      name: String(data.get('name') || '').trim(),
+      email: String(data.get('email') || '').trim(),
+      inquiry: String(data.get('inquiry') || ''),
+      message: String(data.get('message') || '').trim(),
+      website: String(data.get('website') || ''),
+    };
+    if (!fields.name || fields.message.length < 10) {
+      status.textContent = 'Please enter your name and a message of at least 10 characters.';
+      return;
+    }
+    const fingerprint = JSON.stringify(fields);
+    if (fingerprint !== lastPayload || !requestId) {
+      lastPayload = fingerprint;
+      requestId = crypto.randomUUID();
+    }
 
-${d.get('message')}`;
-
-    window.location.href =
-      'mailto:hello@tripdoz.com?subject=' +
-      encodeURIComponent(subject) +
-      '&body=' +
-      encodeURIComponent(body);
-
-    document.querySelector('#form-status').textContent =
-      'Your email app should open with the message ready to send. Please press Send there to complete your inquiry.';
+    sending = true;
+    button.disabled = true;
+    button.textContent = 'Sending…';
+    status.textContent = 'Sending your message…';
+    form.setAttribute('aria-busy', 'true');
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 25000);
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...fields, token, requestId }),
+        credentials: 'omit',
+        signal: controller.signal,
+      });
+      const result = await response.json().catch(() => null);
+      if (response.ok && result?.ok === true) {
+        form.reset();
+        lastPayload = '';
+        requestId = '';
+        status.textContent = 'Your message has been sent. Thank you for getting in touch!';
+      } else if (response.status === 403) {
+        status.textContent = 'The security check could not be verified. Please wait for a new check, then try again.';
+      } else if (response.status === 400) {
+        status.textContent = 'Please check your name, email address, inquiry and message, then try again.';
+      } else {
+        status.textContent = 'We could not confirm delivery. Your message is still here. Please try again or email hello@tripdoz.com directly.';
+      }
+    } catch {
+      status.textContent = 'We could not confirm delivery. Your message is still here. Please try again or email hello@tripdoz.com directly.';
+    } finally {
+      clearTimeout(timeout);
+      form.removeAttribute('aria-busy');
+      sending = false;
+      button.disabled = false;
+      button.textContent = 'Send message';
+      try { window.turnstile?.reset(); } catch { /* A new token will be needed on retry. */ }
+    }
   });
 }
