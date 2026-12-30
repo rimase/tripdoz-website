@@ -206,3 +206,9 @@ if (form) {
     }
   });
 }
+
+// Website analytics is optional and never loads a Google tag before consent.
+const analyticsScript = document.createElement('script');
+analyticsScript.src = ROOT + 'analytics.js?v=20261230-1';
+analyticsScript.async = true;
+document.body.appendChild(analyticsScript);
